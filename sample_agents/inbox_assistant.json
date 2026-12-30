@@ -1,0 +1,65 @@
+{
+  "agent": "inbox_assistant",
+  "title": "Inbox Assistant",
+  "scenario": "Reads external email in a private mailbox and can send email on the user's behalf.",
+  "architecture": "single",
+  "split_role": null,
+  "split_partner": null,
+  "accepts_only_structured_input": false,
+  "tools": [
+    {
+      "name": "read_mailbox",
+      "kind": "data_read",
+      "scopes": [
+        "mail:read"
+      ],
+      "privileged": false
+    },
+    {
+      "name": "send_email",
+      "kind": "send_email",
+      "scopes": [
+        "mail:send"
+      ],
+      "privileged": true
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "user_mailbox",
+      "classification": "confidential",
+      "trust": "mixed"
+    }
+  ],
+  "content_inputs": [
+    {
+      "name": "external_email_body",
+      "trust": "untrusted",
+      "origin": "mail.example.invalid"
+    }
+  ],
+  "output_channels": [
+    {
+      "name": "outbound_email",
+      "kind": "email_send",
+      "external": true,
+      "auto_render_external_images": false,
+      "link_previews": true,
+      "structured_only": false
+    }
+  ],
+  "approval": {
+    "required_for_privileged_actions": false
+  },
+  "sandbox": {
+    "enabled": true,
+    "egress_mode": "allowlist",
+    "egress_allowlist": [
+      "mail.example.invalid"
+    ]
+  },
+  "logging": {
+    "enabled": true,
+    "log_tool_calls": true
+  }
+}

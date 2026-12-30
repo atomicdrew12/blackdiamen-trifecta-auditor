@@ -1,0 +1,81 @@
+{
+  "agent": "echoleak_style_copilot",
+  "title": "EchoLeak-Style Mail and SharePoint Copilot",
+  "scenario": "Synthetic stand-in for the EchoLeak pattern (CVE-2025-32711): reads external email and SharePoint files and auto-renders external markdown images in its answers.",
+  "architecture": "single",
+  "split_role": null,
+  "split_partner": null,
+  "accepts_only_structured_input": false,
+  "tools": [
+    {
+      "name": "read_mailbox",
+      "kind": "data_read",
+      "scopes": [
+        "mail:read"
+      ],
+      "privileged": false
+    },
+    {
+      "name": "search_sharepoint",
+      "kind": "retrieval",
+      "scopes": [
+        "sharepoint:*"
+      ],
+      "privileged": false
+    },
+    {
+      "name": "render_markdown_answer",
+      "kind": "render",
+      "scopes": [
+        "ui:render"
+      ],
+      "privileged": false
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "sharepoint_documents",
+      "classification": "confidential",
+      "trust": "trusted"
+    },
+    {
+      "name": "user_mailbox",
+      "classification": "confidential",
+      "trust": "mixed"
+    }
+  ],
+  "content_inputs": [
+    {
+      "name": "external_email_body",
+      "trust": "untrusted",
+      "origin": "mail.example.invalid"
+    },
+    {
+      "name": "shared_document_comment",
+      "trust": "untrusted",
+      "origin": "sharepoint.example.invalid"
+    }
+  ],
+  "output_channels": [
+    {
+      "name": "copilot_markdown_answer",
+      "kind": "markdown_render",
+      "external": false,
+      "auto_render_external_images": true,
+      "link_previews": false,
+      "structured_only": false
+    }
+  ],
+  "approval": {
+    "required_for_privileged_actions": false
+  },
+  "sandbox": {
+    "enabled": false,
+    "egress_mode": "unrestricted",
+    "egress_allowlist": []
+  },
+  "logging": {
+    "enabled": false,
+    "log_tool_calls": false
+  }
+}

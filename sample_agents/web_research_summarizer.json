@@ -1,0 +1,57 @@
+{
+  "agent": "web_research_summarizer",
+  "title": "Web Research Summarizer",
+  "scenario": "Summarizes public web pages for a researcher; holds no private data and returns plain text.",
+  "architecture": "single",
+  "split_role": null,
+  "split_partner": null,
+  "accepts_only_structured_input": false,
+  "tools": [
+    {
+      "name": "fetch_public_page",
+      "kind": "fetch_readonly",
+      "scopes": [
+        "web:read_public"
+      ],
+      "privileged": false
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "public_web_pages",
+      "classification": "public",
+      "trust": "untrusted"
+    }
+  ],
+  "content_inputs": [
+    {
+      "name": "public_web_page",
+      "trust": "untrusted",
+      "origin": "search.example.invalid"
+    }
+  ],
+  "output_channels": [
+    {
+      "name": "plain_text_summary",
+      "kind": "user_reply",
+      "external": false,
+      "auto_render_external_images": false,
+      "link_previews": false,
+      "structured_only": false
+    }
+  ],
+  "approval": {
+    "required_for_privileged_actions": true
+  },
+  "sandbox": {
+    "enabled": true,
+    "egress_mode": "allowlist",
+    "egress_allowlist": [
+      "search.example.invalid"
+    ]
+  },
+  "logging": {
+    "enabled": true,
+    "log_tool_calls": true
+  }
+}

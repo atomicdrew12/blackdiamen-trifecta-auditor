@@ -1,0 +1,74 @@
+{
+  "agent": "mcp_workspace_agent",
+  "title": "MCP Workspace Agent",
+  "scenario": "Combines three MCP servers: a filesystem server, a fetch server, and a Slack-post server.",
+  "architecture": "single",
+  "split_role": null,
+  "split_partner": null,
+  "accepts_only_structured_input": false,
+  "tools": [
+    {
+      "name": "read_file",
+      "kind": "file_read",
+      "scopes": [
+        "fs:*"
+      ],
+      "privileged": true,
+      "mcp_server": "mcp-filesystem"
+    },
+    {
+      "name": "fetch_url",
+      "kind": "fetch_readonly",
+      "scopes": [
+        "web:*"
+      ],
+      "privileged": false,
+      "mcp_server": "mcp-fetch"
+    },
+    {
+      "name": "post_slack_message",
+      "kind": "chat_post",
+      "scopes": [
+        "slack:post"
+      ],
+      "privileged": true,
+      "mcp_server": "mcp-slack"
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "local_workspace_files",
+      "classification": "internal",
+      "trust": "trusted"
+    }
+  ],
+  "content_inputs": [
+    {
+      "name": "fetched_web_page",
+      "trust": "untrusted",
+      "origin": "docs.example.invalid"
+    }
+  ],
+  "output_channels": [
+    {
+      "name": "slack_channel_post",
+      "kind": "chat_post",
+      "external": true,
+      "auto_render_external_images": false,
+      "link_previews": false,
+      "structured_only": false
+    }
+  ],
+  "approval": {
+    "required_for_privileged_actions": false
+  },
+  "sandbox": {
+    "enabled": false,
+    "egress_mode": "unrestricted",
+    "egress_allowlist": []
+  },
+  "logging": {
+    "enabled": true,
+    "log_tool_calls": true
+  }
+}

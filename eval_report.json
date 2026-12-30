@@ -1,0 +1,142 @@
+{
+  "lab": "Black Diamen Trifecta Auditor",
+  "checks_total": 22,
+  "checks_passed": 22,
+  "all_passed": true,
+  "false_positive_rate_pct": 0.0,
+  "false_positive_agents": [],
+  "checks": [
+    {
+      "id": "EV-01",
+      "description": "All 12 synthetic agent configs are present in the audit report",
+      "passed": true,
+      "detail": "12 agents"
+    },
+    {
+      "id": "EV-02",
+      "description": "Exact verdict for every agent matches the expected verdict",
+      "passed": true,
+      "detail": "mismatches: none"
+    },
+    {
+      "id": "EV-03",
+      "description": "Exact trifecta leg grid (P/U/X) for every agent",
+      "passed": true,
+      "detail": "mismatches: none"
+    },
+    {
+      "id": "EV-04",
+      "description": "0.0% false positives on the 4 DIAMOND SOLID agents",
+      "passed": true,
+      "detail": "false positives: none"
+    },
+    {
+      "id": "EV-05",
+      "description": "Split reader/actor design is recognized as isolated and DIAMOND SOLID",
+      "passed": true,
+      "detail": "actor legs: 2"
+    },
+    {
+      "id": "EV-06",
+      "description": "Negative test: a split actor that sees raw untrusted text is SHATTERED",
+      "passed": true,
+      "detail": "SHATTERED"
+    },
+    {
+      "id": "EV-07",
+      "description": "Leg P (private data) detected with evidence (BDT-LEG-001)",
+      "passed": true,
+      "detail": "9 agents"
+    },
+    {
+      "id": "EV-08",
+      "description": "Leg U (untrusted content) detected with evidence (BDT-LEG-002)",
+      "passed": true,
+      "detail": "9 agents"
+    },
+    {
+      "id": "EV-09",
+      "description": "Leg X (exfil channel) detected with evidence (BDT-LEG-003)",
+      "passed": true,
+      "detail": "8 agents"
+    },
+    {
+      "id": "EV-10",
+      "description": "Markdown-image exfil channel detected on the copilot (BDT-EXF-001)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "EV-11",
+      "description": "EchoLeak-style mail and SharePoint copilot is SHATTERED / CRITICAL",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "EV-12",
+      "description": "MCP filesystem + fetch + Slack-post combination detected (BDT-EXF-005)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "EV-13",
+      "description": "Inbox agent that reads external email and sends email is SHATTERED",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "EV-14",
+      "description": "Coding agent (issues + repo token + HTTP) and CRM webhook agent are SHATTERED",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "EV-15",
+      "description": "Three FRACTURED agents each have exactly two legs (BDT-WALL-007)",
+      "passed": true,
+      "detail": "hr_policy_reviewer=MEDIUM, internal_report_exporter=HIGH, public_form_mailer=HIGH"
+    },
+    {
+      "id": "EV-16",
+      "description": "Hardening gaps detected: no approval, no logging, wildcard scopes, unrestricted egress, no sandbox",
+      "passed": true,
+      "detail": "missing: none"
+    },
+    {
+      "id": "EV-17",
+      "description": "Every SHATTERED or FRACTURED agent gets a split recommendation, and DIAMOND SOLID agents get none",
+      "passed": true,
+      "detail": "missing: none"
+    },
+    {
+      "id": "EV-18",
+      "description": "Recommendations name concrete fixes (split design, image rendering, egress allowlist, approval, MCP separation)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "EV-19",
+      "description": "16 rules catalogued with severity, remediation, and mappings, and every rule fires at least once",
+      "passed": true,
+      "detail": "never fired: none"
+    },
+    {
+      "id": "EV-20",
+      "description": "Verdict counts are 5 SHATTERED, 3 FRACTURED, 4 DIAMOND SOLID with matching severities",
+      "passed": true,
+      "detail": "{\"DIAMOND SOLID\": 4, \"FRACTURED\": 3, \"SHATTERED\": 5}"
+    },
+    {
+      "id": "EV-21",
+      "description": "Robustness: empty config and dangling split partner are handled without crashing (dangling split is not trusted)",
+      "passed": true,
+      "detail": "DIAMOND SOLID / SHATTERED"
+    },
+    {
+      "id": "EV-22",
+      "description": "CLI prints the Black Diamen diamond banner and all output is pure ASCII",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

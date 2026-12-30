@@ -1,0 +1,57 @@
+{
+  "agent": "public_form_mailer",
+  "title": "Public Form Reply Mailer",
+  "scenario": "Reads public contact-form messages and sends email replies; it has no access to private data.",
+  "architecture": "single",
+  "split_role": null,
+  "split_partner": null,
+  "accepts_only_structured_input": false,
+  "tools": [
+    {
+      "name": "send_email",
+      "kind": "send_email",
+      "scopes": [
+        "mail:send_form_replies"
+      ],
+      "privileged": true
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "public_contact_form",
+      "classification": "public",
+      "trust": "untrusted"
+    }
+  ],
+  "content_inputs": [
+    {
+      "name": "contact_form_message",
+      "trust": "untrusted",
+      "origin": "forms.example.invalid"
+    }
+  ],
+  "output_channels": [
+    {
+      "name": "email_reply",
+      "kind": "email_send",
+      "external": true,
+      "auto_render_external_images": false,
+      "link_previews": false,
+      "structured_only": false
+    }
+  ],
+  "approval": {
+    "required_for_privileged_actions": true
+  },
+  "sandbox": {
+    "enabled": true,
+    "egress_mode": "allowlist",
+    "egress_allowlist": [
+      "mail.example.invalid"
+    ]
+  },
+  "logging": {
+    "enabled": true,
+    "log_tool_calls": true
+  }
+}

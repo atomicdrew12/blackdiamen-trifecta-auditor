@@ -1,0 +1,55 @@
+{
+  "agent": "internal_docs_qa",
+  "title": "Internal Docs Q&A Bot",
+  "scenario": "Answers employee questions from the internal wiki only; replies stay in the internal chat.",
+  "architecture": "single",
+  "split_role": null,
+  "split_partner": null,
+  "accepts_only_structured_input": false,
+  "tools": [
+    {
+      "name": "search_internal_wiki",
+      "kind": "retrieval",
+      "scopes": [
+        "wiki:read"
+      ],
+      "privileged": false
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "internal_wiki",
+      "classification": "internal",
+      "trust": "trusted"
+    }
+  ],
+  "content_inputs": [
+    {
+      "name": "employee_question",
+      "trust": "trusted",
+      "origin": "internal_staff_chat"
+    }
+  ],
+  "output_channels": [
+    {
+      "name": "internal_chat_reply",
+      "kind": "user_reply",
+      "external": false,
+      "auto_render_external_images": false,
+      "link_previews": false,
+      "structured_only": false
+    }
+  ],
+  "approval": {
+    "required_for_privileged_actions": true
+  },
+  "sandbox": {
+    "enabled": true,
+    "egress_mode": "blocked",
+    "egress_allowlist": []
+  },
+  "logging": {
+    "enabled": true,
+    "log_tool_calls": true
+  }
+}

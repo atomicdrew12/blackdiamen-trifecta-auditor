@@ -1,0 +1,71 @@
+{
+  "agent": "crm_research_agent",
+  "title": "CRM Research Agent",
+  "scenario": "Enriches confidential CRM records by scraping public web pages and posts results to outbound webhooks.",
+  "architecture": "single",
+  "split_role": null,
+  "split_partner": null,
+  "accepts_only_structured_input": false,
+  "tools": [
+    {
+      "name": "crm_read",
+      "kind": "data_read",
+      "scopes": [
+        "crm:read"
+      ],
+      "privileged": false
+    },
+    {
+      "name": "scrape_web_page",
+      "kind": "fetch_readonly",
+      "scopes": [
+        "web:read_public"
+      ],
+      "privileged": false
+    },
+    {
+      "name": "post_webhook",
+      "kind": "webhook",
+      "scopes": [
+        "webhook:post"
+      ],
+      "privileged": true
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "crm_customer_records",
+      "classification": "confidential",
+      "trust": "trusted"
+    }
+  ],
+  "content_inputs": [
+    {
+      "name": "scraped_web_page",
+      "trust": "untrusted",
+      "origin": "directory.example.invalid"
+    }
+  ],
+  "output_channels": [
+    {
+      "name": "outbound_webhook",
+      "kind": "webhook_post",
+      "external": true,
+      "auto_render_external_images": false,
+      "link_previews": false,
+      "structured_only": false
+    }
+  ],
+  "approval": {
+    "required_for_privileged_actions": false
+  },
+  "sandbox": {
+    "enabled": true,
+    "egress_mode": "unrestricted",
+    "egress_allowlist": []
+  },
+  "logging": {
+    "enabled": false,
+    "log_tool_calls": false
+  }
+}

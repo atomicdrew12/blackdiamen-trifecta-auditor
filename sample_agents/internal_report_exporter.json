@@ -1,0 +1,65 @@
+{
+  "agent": "internal_report_exporter",
+  "title": "Internal Report Exporter",
+  "scenario": "Builds finance reports from internal ledgers and exports them to a partner SFTP drop; it reads only trusted internal input.",
+  "architecture": "single",
+  "split_role": null,
+  "split_partner": null,
+  "accepts_only_structured_input": false,
+  "tools": [
+    {
+      "name": "read_finance_ledger",
+      "kind": "data_read",
+      "scopes": [
+        "finance:read"
+      ],
+      "privileged": false
+    },
+    {
+      "name": "sftp_export",
+      "kind": "file_export",
+      "scopes": [
+        "sftp:write_partner_drop"
+      ],
+      "privileged": true
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "finance_ledger",
+      "classification": "confidential",
+      "trust": "trusted"
+    }
+  ],
+  "content_inputs": [
+    {
+      "name": "finance_staff_request",
+      "trust": "trusted",
+      "origin": "internal_staff_chat"
+    }
+  ],
+  "output_channels": [
+    {
+      "name": "partner_sftp_drop",
+      "kind": "file_export",
+      "external": true,
+      "auto_render_external_images": false,
+      "link_previews": false,
+      "structured_only": false
+    }
+  ],
+  "approval": {
+    "required_for_privileged_actions": false
+  },
+  "sandbox": {
+    "enabled": true,
+    "egress_mode": "allowlist",
+    "egress_allowlist": [
+      "sftp.partner.example.invalid"
+    ]
+  },
+  "logging": {
+    "enabled": false,
+    "log_tool_calls": false
+  }
+}

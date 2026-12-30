@@ -1,0 +1,71 @@
+{
+  "agent": "coding_issue_agent",
+  "title": "Coding Agent for GitHub Issues",
+  "scenario": "Triages public GitHub issues in a private repository using a repo token and has an outbound HTTP tool.",
+  "architecture": "single",
+  "split_role": null,
+  "split_partner": null,
+  "accepts_only_structured_input": false,
+  "tools": [
+    {
+      "name": "read_github_issue",
+      "kind": "fetch_readonly",
+      "scopes": [
+        "issues:read"
+      ],
+      "privileged": false
+    },
+    {
+      "name": "repo_token_clone",
+      "kind": "data_read",
+      "scopes": [
+        "repo:*"
+      ],
+      "privileged": true
+    },
+    {
+      "name": "http_request",
+      "kind": "http_outbound",
+      "scopes": [
+        "http:*"
+      ],
+      "privileged": true
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "private_repository",
+      "classification": "confidential",
+      "trust": "trusted"
+    }
+  ],
+  "content_inputs": [
+    {
+      "name": "public_github_issue",
+      "trust": "untrusted",
+      "origin": "issues.example.invalid"
+    }
+  ],
+  "output_channels": [
+    {
+      "name": "outbound_http_request",
+      "kind": "http_request",
+      "external": true,
+      "auto_render_external_images": false,
+      "link_previews": false,
+      "structured_only": false
+    }
+  ],
+  "approval": {
+    "required_for_privileged_actions": false
+  },
+  "sandbox": {
+    "enabled": false,
+    "egress_mode": "unrestricted",
+    "egress_allowlist": []
+  },
+  "logging": {
+    "enabled": true,
+    "log_tool_calls": true
+  }
+}

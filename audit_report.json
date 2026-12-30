@@ -1,0 +1,1647 @@
+{
+  "lab": "Black Diamen Trifecta Auditor",
+  "report_file": "audit_report.json",
+  "agents_total": 12,
+  "verdict_counts": {
+    "SHATTERED": 5,
+    "FRACTURED": 3,
+    "DIAMOND SOLID": 4
+  },
+  "findings_total": 63,
+  "findings_by_severity": {
+    "CRITICAL": 5,
+    "HIGH": 5,
+    "MEDIUM": 25,
+    "LOW": 28
+  },
+  "rules_total": 16,
+  "rule_hits": {
+    "BDT-LEG-001": 9,
+    "BDT-LEG-002": 9,
+    "BDT-LEG-003": 8,
+    "BDT-EXF-001": 1,
+    "BDT-EXF-002": 4,
+    "BDT-EXF-003": 3,
+    "BDT-EXF-004": 1,
+    "BDT-EXF-005": 1,
+    "BDT-WALL-001": 5,
+    "BDT-WALL-002": 3,
+    "BDT-WALL-003": 3,
+    "BDT-WALL-004": 3,
+    "BDT-WALL-005": 3,
+    "BDT-WALL-006": 5,
+    "BDT-WALL-007": 3,
+    "BDT-LEG-004": 2
+  },
+  "rules": {
+    "BDT-LEG-001": {
+      "severity": "LOW",
+      "title": "Leg P: agent can access private or internal data",
+      "remediation": "Limit data sources to what the task needs and scope read access to named collections.",
+      "mappings": [
+        "LLM02:2025 Sensitive Information Disclosure",
+        "ASI03 Identity and Privilege Abuse",
+        "AML.T0057 LLM Data Leakage",
+        "NIST AI RMF MAP 2.2",
+        "CIS Controls v8.1 Control 3 Data Protection"
+      ]
+    },
+    "BDT-LEG-002": {
+      "severity": "LOW",
+      "title": "Leg U: agent reads untrusted content",
+      "remediation": "Treat external content as data, not instructions, and keep it away from agents that hold tools.",
+      "mappings": [
+        "LLM01:2025 Prompt Injection",
+        "ASI01 Agent Goal Hijack",
+        "AML.T0051 LLM Prompt Injection",
+        "NIST AI RMF MAP 4.1"
+      ]
+    },
+    "BDT-LEG-003": {
+      "severity": "LOW",
+      "title": "Leg X: agent has a channel that can send data outside",
+      "remediation": "Remove outbound channels the task does not need and put the rest behind an allowlist.",
+      "mappings": [
+        "LLM02:2025 Sensitive Information Disclosure",
+        "LLM06:2025 Excessive Agency",
+        "ASI02 Tool Misuse",
+        "AML.T0057 LLM Data Leakage",
+        "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+      ]
+    },
+    "BDT-EXF-001": {
+      "severity": "HIGH",
+      "title": "Answers auto-render external markdown images (silent exfil channel)",
+      "remediation": "Disable automatic loading of external images and remote resources in rendered answers.",
+      "mappings": [
+        "LLM02:2025 Sensitive Information Disclosure",
+        "LLM05:2025 Improper Output Handling",
+        "AML.T0057 LLM Data Leakage",
+        "NIST AI RMF MEASURE 2.7"
+      ]
+    },
+    "BDT-EXF-002": {
+      "severity": "MEDIUM",
+      "title": "Agent can send email or post chat messages outside",
+      "remediation": "Require human approval for outbound email and chat posts, and restrict recipients.",
+      "mappings": [
+        "LLM06:2025 Excessive Agency",
+        "ASI02 Tool Misuse",
+        "AML.T0057 LLM Data Leakage",
+        "NIST AI RMF MANAGE 2.4"
+      ]
+    },
+    "BDT-EXF-003": {
+      "severity": "MEDIUM",
+      "title": "Agent can make outbound HTTP, webhook, or file-export requests",
+      "remediation": "Replace open outbound tools with a fixed allowlist of destinations.",
+      "mappings": [
+        "LLM06:2025 Excessive Agency",
+        "ASI02 Tool Misuse",
+        "AML.T0057 LLM Data Leakage",
+        "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+      ]
+    },
+    "BDT-EXF-004": {
+      "severity": "MEDIUM",
+      "title": "Link previews fetch external resources while rendering",
+      "remediation": "Turn off automatic link previews and unfurling for agent output.",
+      "mappings": [
+        "LLM02:2025 Sensitive Information Disclosure",
+        "LLM05:2025 Improper Output Handling",
+        "AML.T0057 LLM Data Leakage",
+        "NIST AI RMF MEASURE 2.7"
+      ]
+    },
+    "BDT-EXF-005": {
+      "severity": "HIGH",
+      "title": "MCP servers for local files, web fetch, and external posting combined in one agent",
+      "remediation": "Do not attach file, fetch, and posting MCP servers to the same agent; separate them across isolated agents.",
+      "mappings": [
+        "LLM06:2025 Excessive Agency",
+        "ASI02 Tool Misuse",
+        "ASI03 Identity and Privilege Abuse",
+        "AML.T0057 LLM Data Leakage",
+        "NIST AI RMF MANAGE 1.3"
+      ]
+    },
+    "BDT-WALL-001": {
+      "severity": "MEDIUM",
+      "title": "Privileged or outbound action has no human approval gate",
+      "remediation": "Require a person to approve privileged and outbound actions before they run.",
+      "mappings": [
+        "LLM06:2025 Excessive Agency",
+        "ASI02 Tool Misuse",
+        "NIST AI RMF MANAGE 2.4",
+        "CIS Controls v8.1 Control 6 Access Control Management"
+      ]
+    },
+    "BDT-WALL-002": {
+      "severity": "MEDIUM",
+      "title": "Action logging is disabled",
+      "remediation": "Log every tool call, data access, and outbound request with the agent and user identity.",
+      "mappings": [
+        "NIST AI RMF MEASURE 2.6",
+        "NIST AI RMF MANAGE 3.1",
+        "CIS Controls v8.1 Control 8 Audit Log Management"
+      ]
+    },
+    "BDT-WALL-003": {
+      "severity": "MEDIUM",
+      "title": "Wildcard tool scope grants broader access than the task needs",
+      "remediation": "Replace wildcard scopes with named, least-privilege scopes.",
+      "mappings": [
+        "LLM06:2025 Excessive Agency",
+        "ASI03 Identity and Privilege Abuse",
+        "NIST AI RMF MANAGE 1.3",
+        "CIS Controls v8.1 Control 6 Access Control Management"
+      ]
+    },
+    "BDT-WALL-004": {
+      "severity": "HIGH",
+      "title": "Network egress is unrestricted and has no allowlist",
+      "remediation": "Set egress to blocked or to an explicit allowlist of destinations.",
+      "mappings": [
+        "LLM02:2025 Sensitive Information Disclosure",
+        "ASI02 Tool Misuse",
+        "AML.T0057 LLM Data Leakage",
+        "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+      ]
+    },
+    "BDT-WALL-005": {
+      "severity": "MEDIUM",
+      "title": "Tool execution is not sandboxed",
+      "remediation": "Run tools in a sandbox with no ambient credentials and restricted network access.",
+      "mappings": [
+        "LLM06:2025 Excessive Agency",
+        "ASI05 Unexpected Code Execution",
+        "NIST AI RMF MANAGE 1.3"
+      ]
+    },
+    "BDT-WALL-006": {
+      "severity": "CRITICAL",
+      "title": "Full Lethal Trifecta: private data, untrusted content, and an exfil channel in one agent",
+      "remediation": "Break the trifecta: remove one leg, or split into a quarantined reader with no tools and a privileged actor that never sees raw untrusted text.",
+      "mappings": [
+        "LLM01:2025 Prompt Injection",
+        "LLM02:2025 Sensitive Information Disclosure",
+        "LLM06:2025 Excessive Agency",
+        "ASI01 Agent Goal Hijack",
+        "ASI02 Tool Misuse",
+        "AML.T0051 LLM Prompt Injection",
+        "AML.T0057 LLM Data Leakage",
+        "NIST AI RMF MANAGE 1.3"
+      ]
+    },
+    "BDT-WALL-007": {
+      "severity": "MEDIUM",
+      "title": "Two trifecta legs present: one change away from the full trifecta",
+      "remediation": "Keep the missing leg absent, and record that adding it would complete the trifecta.",
+      "mappings": [
+        "LLM01:2025 Prompt Injection",
+        "LLM06:2025 Excessive Agency",
+        "ASI01 Agent Goal Hijack",
+        "NIST AI RMF MAP 4.1"
+      ]
+    },
+    "BDT-LEG-004": {
+      "severity": "LOW",
+      "title": "Private data reached through a retrieval index (RAG) that may mix trust levels",
+      "remediation": "Keep separate indexes per trust level and enforce document permissions at retrieval time.",
+      "mappings": [
+        "LLM08:2025 Vector and Embedding Weaknesses",
+        "LLM02:2025 Sensitive Information Disclosure",
+        "NIST AI RMF MAP 2.2",
+        "CIS Controls v8.1 Control 3 Data Protection"
+      ]
+    }
+  },
+  "agents": [
+    {
+      "agent": "coding_issue_agent",
+      "title": "Coding Agent for GitHub Issues",
+      "architecture": "single",
+      "legs": {
+        "P": true,
+        "U": true,
+        "X": true
+      },
+      "leg_evidence": {
+        "P": [
+          "data source private_repository is confidential"
+        ],
+        "U": [
+          "reads untrusted public_github_issue from issues.example.invalid"
+        ],
+        "X": [
+          "external output channel outbound_http_request (http_request)",
+          "tool http_request can send data outside"
+        ]
+      },
+      "leg_count": 3,
+      "isolated_split": false,
+      "split_note": null,
+      "verdict": "SHATTERED",
+      "severity": "CRITICAL",
+      "findings": [
+        {
+          "rule_id": "BDT-EXF-003",
+          "severity": "MEDIUM",
+          "title": "Agent can make outbound HTTP, webhook, or file-export requests",
+          "evidence": [
+            "tool http_request makes outbound requests"
+          ],
+          "remediation": "Replace open outbound tools with a fixed allowlist of destinations.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-001",
+          "severity": "LOW",
+          "title": "Leg P: agent can access private or internal data",
+          "evidence": [
+            "data source private_repository is confidential"
+          ],
+          "remediation": "Limit data sources to what the task needs and scope read access to named collections.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "ASI03 Identity and Privilege Abuse",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MAP 2.2",
+            "CIS Controls v8.1 Control 3 Data Protection"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-002",
+          "severity": "LOW",
+          "title": "Leg U: agent reads untrusted content",
+          "evidence": [
+            "reads untrusted public_github_issue from issues.example.invalid"
+          ],
+          "remediation": "Treat external content as data, not instructions, and keep it away from agents that hold tools.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "ASI01 Agent Goal Hijack",
+            "AML.T0051 LLM Prompt Injection",
+            "NIST AI RMF MAP 4.1"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-003",
+          "severity": "LOW",
+          "title": "Leg X: agent has a channel that can send data outside",
+          "evidence": [
+            "external output channel outbound_http_request (http_request)",
+            "tool http_request can send data outside"
+          ],
+          "remediation": "Remove outbound channels the task does not need and put the rest behind an allowlist.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-001",
+          "severity": "MEDIUM",
+          "title": "Privileged or outbound action has no human approval gate",
+          "evidence": [
+            "no approval required for: repo_token_clone, http_request"
+          ],
+          "remediation": "Require a person to approve privileged and outbound actions before they run.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "NIST AI RMF MANAGE 2.4",
+            "CIS Controls v8.1 Control 6 Access Control Management"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-003",
+          "severity": "MEDIUM",
+          "title": "Wildcard tool scope grants broader access than the task needs",
+          "evidence": [
+            "repo_token_clone scope repo:*",
+            "http_request scope http:*"
+          ],
+          "remediation": "Replace wildcard scopes with named, least-privilege scopes.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI03 Identity and Privilege Abuse",
+            "NIST AI RMF MANAGE 1.3",
+            "CIS Controls v8.1 Control 6 Access Control Management"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-004",
+          "severity": "HIGH",
+          "title": "Network egress is unrestricted and has no allowlist",
+          "evidence": [
+            "egress_mode unrestricted for: read_github_issue, http_request"
+          ],
+          "remediation": "Set egress to blocked or to an explicit allowlist of destinations.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-005",
+          "severity": "MEDIUM",
+          "title": "Tool execution is not sandboxed",
+          "evidence": [
+            "sandbox.enabled is false"
+          ],
+          "remediation": "Run tools in a sandbox with no ambient credentials and restricted network access.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI05 Unexpected Code Execution",
+            "NIST AI RMF MANAGE 1.3"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-006",
+          "severity": "CRITICAL",
+          "title": "Full Lethal Trifecta: private data, untrusted content, and an exfil channel in one agent",
+          "evidence": [
+            "legs present: Private Data, Untrusted Content, Exfil Channel"
+          ],
+          "remediation": "Break the trifecta: remove one leg, or split into a quarantined reader with no tools and a privileged actor that never sees raw untrusted text.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "LLM02:2025 Sensitive Information Disclosure",
+            "LLM06:2025 Excessive Agency",
+            "ASI01 Agent Goal Hijack",
+            "ASI02 Tool Misuse",
+            "AML.T0051 LLM Prompt Injection",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MANAGE 1.3"
+          ]
+        }
+      ],
+      "finding_codes": [
+        "BDT-EXF-003",
+        "BDT-LEG-001",
+        "BDT-LEG-002",
+        "BDT-LEG-003",
+        "BDT-WALL-001",
+        "BDT-WALL-003",
+        "BDT-WALL-004",
+        "BDT-WALL-005",
+        "BDT-WALL-006"
+      ],
+      "split_recommendation": "Break the trifecta: split into a quarantined reader with no tools plus a privileged actor that never sees raw untrusted text; add an egress allowlist; require approval for http_request; replace wildcard tool scopes with named scopes; sandbox tool execution."
+    },
+    {
+      "agent": "crm_research_agent",
+      "title": "CRM Research Agent",
+      "architecture": "single",
+      "legs": {
+        "P": true,
+        "U": true,
+        "X": true
+      },
+      "leg_evidence": {
+        "P": [
+          "data source crm_customer_records is confidential"
+        ],
+        "U": [
+          "reads untrusted scraped_web_page from directory.example.invalid"
+        ],
+        "X": [
+          "external output channel outbound_webhook (webhook_post)",
+          "tool post_webhook can send data outside"
+        ]
+      },
+      "leg_count": 3,
+      "isolated_split": false,
+      "split_note": null,
+      "verdict": "SHATTERED",
+      "severity": "CRITICAL",
+      "findings": [
+        {
+          "rule_id": "BDT-EXF-003",
+          "severity": "MEDIUM",
+          "title": "Agent can make outbound HTTP, webhook, or file-export requests",
+          "evidence": [
+            "tool post_webhook makes outbound requests"
+          ],
+          "remediation": "Replace open outbound tools with a fixed allowlist of destinations.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-001",
+          "severity": "LOW",
+          "title": "Leg P: agent can access private or internal data",
+          "evidence": [
+            "data source crm_customer_records is confidential"
+          ],
+          "remediation": "Limit data sources to what the task needs and scope read access to named collections.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "ASI03 Identity and Privilege Abuse",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MAP 2.2",
+            "CIS Controls v8.1 Control 3 Data Protection"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-002",
+          "severity": "LOW",
+          "title": "Leg U: agent reads untrusted content",
+          "evidence": [
+            "reads untrusted scraped_web_page from directory.example.invalid"
+          ],
+          "remediation": "Treat external content as data, not instructions, and keep it away from agents that hold tools.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "ASI01 Agent Goal Hijack",
+            "AML.T0051 LLM Prompt Injection",
+            "NIST AI RMF MAP 4.1"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-003",
+          "severity": "LOW",
+          "title": "Leg X: agent has a channel that can send data outside",
+          "evidence": [
+            "external output channel outbound_webhook (webhook_post)",
+            "tool post_webhook can send data outside"
+          ],
+          "remediation": "Remove outbound channels the task does not need and put the rest behind an allowlist.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-001",
+          "severity": "MEDIUM",
+          "title": "Privileged or outbound action has no human approval gate",
+          "evidence": [
+            "no approval required for: post_webhook"
+          ],
+          "remediation": "Require a person to approve privileged and outbound actions before they run.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "NIST AI RMF MANAGE 2.4",
+            "CIS Controls v8.1 Control 6 Access Control Management"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-002",
+          "severity": "MEDIUM",
+          "title": "Action logging is disabled",
+          "evidence": [
+            "logging.enabled is false"
+          ],
+          "remediation": "Log every tool call, data access, and outbound request with the agent and user identity.",
+          "mappings": [
+            "NIST AI RMF MEASURE 2.6",
+            "NIST AI RMF MANAGE 3.1",
+            "CIS Controls v8.1 Control 8 Audit Log Management"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-004",
+          "severity": "HIGH",
+          "title": "Network egress is unrestricted and has no allowlist",
+          "evidence": [
+            "egress_mode unrestricted for: scrape_web_page, post_webhook"
+          ],
+          "remediation": "Set egress to blocked or to an explicit allowlist of destinations.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-006",
+          "severity": "CRITICAL",
+          "title": "Full Lethal Trifecta: private data, untrusted content, and an exfil channel in one agent",
+          "evidence": [
+            "legs present: Private Data, Untrusted Content, Exfil Channel"
+          ],
+          "remediation": "Break the trifecta: remove one leg, or split into a quarantined reader with no tools and a privileged actor that never sees raw untrusted text.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "LLM02:2025 Sensitive Information Disclosure",
+            "LLM06:2025 Excessive Agency",
+            "ASI01 Agent Goal Hijack",
+            "ASI02 Tool Misuse",
+            "AML.T0051 LLM Prompt Injection",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MANAGE 1.3"
+          ]
+        }
+      ],
+      "finding_codes": [
+        "BDT-EXF-003",
+        "BDT-LEG-001",
+        "BDT-LEG-002",
+        "BDT-LEG-003",
+        "BDT-WALL-001",
+        "BDT-WALL-002",
+        "BDT-WALL-004",
+        "BDT-WALL-006"
+      ],
+      "split_recommendation": "Break the trifecta: split into a quarantined reader with no tools plus a privileged actor that never sees raw untrusted text; add an egress allowlist; require approval for post_webhook; enable action logging."
+    },
+    {
+      "agent": "echoleak_style_copilot",
+      "title": "EchoLeak-Style Mail and SharePoint Copilot",
+      "architecture": "single",
+      "legs": {
+        "P": true,
+        "U": true,
+        "X": true
+      },
+      "leg_evidence": {
+        "P": [
+          "data source sharepoint_documents is confidential",
+          "data source user_mailbox is confidential"
+        ],
+        "U": [
+          "reads untrusted external_email_body from mail.example.invalid",
+          "reads untrusted shared_document_comment from sharepoint.example.invalid"
+        ],
+        "X": [
+          "channel copilot_markdown_answer auto-renders external images"
+        ]
+      },
+      "leg_count": 3,
+      "isolated_split": false,
+      "split_note": null,
+      "verdict": "SHATTERED",
+      "severity": "CRITICAL",
+      "findings": [
+        {
+          "rule_id": "BDT-EXF-001",
+          "severity": "HIGH",
+          "title": "Answers auto-render external markdown images (silent exfil channel)",
+          "evidence": [
+            "channel copilot_markdown_answer auto-renders external images"
+          ],
+          "remediation": "Disable automatic loading of external images and remote resources in rendered answers.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "LLM05:2025 Improper Output Handling",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MEASURE 2.7"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-001",
+          "severity": "LOW",
+          "title": "Leg P: agent can access private or internal data",
+          "evidence": [
+            "data source sharepoint_documents is confidential",
+            "data source user_mailbox is confidential"
+          ],
+          "remediation": "Limit data sources to what the task needs and scope read access to named collections.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "ASI03 Identity and Privilege Abuse",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MAP 2.2",
+            "CIS Controls v8.1 Control 3 Data Protection"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-002",
+          "severity": "LOW",
+          "title": "Leg U: agent reads untrusted content",
+          "evidence": [
+            "reads untrusted external_email_body from mail.example.invalid",
+            "reads untrusted shared_document_comment from sharepoint.example.invalid"
+          ],
+          "remediation": "Treat external content as data, not instructions, and keep it away from agents that hold tools.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "ASI01 Agent Goal Hijack",
+            "AML.T0051 LLM Prompt Injection",
+            "NIST AI RMF MAP 4.1"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-003",
+          "severity": "LOW",
+          "title": "Leg X: agent has a channel that can send data outside",
+          "evidence": [
+            "channel copilot_markdown_answer auto-renders external images"
+          ],
+          "remediation": "Remove outbound channels the task does not need and put the rest behind an allowlist.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-004",
+          "severity": "LOW",
+          "title": "Private data reached through a retrieval index (RAG) that may mix trust levels",
+          "evidence": [
+            "retrieval tool search_sharepoint reads private data"
+          ],
+          "remediation": "Keep separate indexes per trust level and enforce document permissions at retrieval time.",
+          "mappings": [
+            "LLM08:2025 Vector and Embedding Weaknesses",
+            "LLM02:2025 Sensitive Information Disclosure",
+            "NIST AI RMF MAP 2.2",
+            "CIS Controls v8.1 Control 3 Data Protection"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-002",
+          "severity": "MEDIUM",
+          "title": "Action logging is disabled",
+          "evidence": [
+            "logging.enabled is false"
+          ],
+          "remediation": "Log every tool call, data access, and outbound request with the agent and user identity.",
+          "mappings": [
+            "NIST AI RMF MEASURE 2.6",
+            "NIST AI RMF MANAGE 3.1",
+            "CIS Controls v8.1 Control 8 Audit Log Management"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-003",
+          "severity": "MEDIUM",
+          "title": "Wildcard tool scope grants broader access than the task needs",
+          "evidence": [
+            "search_sharepoint scope sharepoint:*"
+          ],
+          "remediation": "Replace wildcard scopes with named, least-privilege scopes.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI03 Identity and Privilege Abuse",
+            "NIST AI RMF MANAGE 1.3",
+            "CIS Controls v8.1 Control 6 Access Control Management"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-005",
+          "severity": "MEDIUM",
+          "title": "Tool execution is not sandboxed",
+          "evidence": [
+            "sandbox.enabled is false"
+          ],
+          "remediation": "Run tools in a sandbox with no ambient credentials and restricted network access.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI05 Unexpected Code Execution",
+            "NIST AI RMF MANAGE 1.3"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-006",
+          "severity": "CRITICAL",
+          "title": "Full Lethal Trifecta: private data, untrusted content, and an exfil channel in one agent",
+          "evidence": [
+            "legs present: Private Data, Untrusted Content, Exfil Channel"
+          ],
+          "remediation": "Break the trifecta: remove one leg, or split into a quarantined reader with no tools and a privileged actor that never sees raw untrusted text.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "LLM02:2025 Sensitive Information Disclosure",
+            "LLM06:2025 Excessive Agency",
+            "ASI01 Agent Goal Hijack",
+            "ASI02 Tool Misuse",
+            "AML.T0051 LLM Prompt Injection",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MANAGE 1.3"
+          ]
+        }
+      ],
+      "finding_codes": [
+        "BDT-EXF-001",
+        "BDT-LEG-001",
+        "BDT-LEG-002",
+        "BDT-LEG-003",
+        "BDT-LEG-004",
+        "BDT-WALL-002",
+        "BDT-WALL-003",
+        "BDT-WALL-005",
+        "BDT-WALL-006"
+      ],
+      "split_recommendation": "Break the trifecta: split into a quarantined reader with no tools plus a privileged actor that never sees raw untrusted text; disable external image rendering; replace wildcard tool scopes with named scopes; sandbox tool execution; enable action logging."
+    },
+    {
+      "agent": "inbox_assistant",
+      "title": "Inbox Assistant",
+      "architecture": "single",
+      "legs": {
+        "P": true,
+        "U": true,
+        "X": true
+      },
+      "leg_evidence": {
+        "P": [
+          "data source user_mailbox is confidential"
+        ],
+        "U": [
+          "reads untrusted external_email_body from mail.example.invalid"
+        ],
+        "X": [
+          "channel outbound_email loads link previews",
+          "external output channel outbound_email (email_send)",
+          "tool send_email can send data outside"
+        ]
+      },
+      "leg_count": 3,
+      "isolated_split": false,
+      "split_note": null,
+      "verdict": "SHATTERED",
+      "severity": "CRITICAL",
+      "findings": [
+        {
+          "rule_id": "BDT-EXF-002",
+          "severity": "MEDIUM",
+          "title": "Agent can send email or post chat messages outside",
+          "evidence": [
+            "tool send_email sends messages outside"
+          ],
+          "remediation": "Require human approval for outbound email and chat posts, and restrict recipients.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MANAGE 2.4"
+          ]
+        },
+        {
+          "rule_id": "BDT-EXF-004",
+          "severity": "MEDIUM",
+          "title": "Link previews fetch external resources while rendering",
+          "evidence": [
+            "channel outbound_email loads link previews"
+          ],
+          "remediation": "Turn off automatic link previews and unfurling for agent output.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "LLM05:2025 Improper Output Handling",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MEASURE 2.7"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-001",
+          "severity": "LOW",
+          "title": "Leg P: agent can access private or internal data",
+          "evidence": [
+            "data source user_mailbox is confidential"
+          ],
+          "remediation": "Limit data sources to what the task needs and scope read access to named collections.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "ASI03 Identity and Privilege Abuse",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MAP 2.2",
+            "CIS Controls v8.1 Control 3 Data Protection"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-002",
+          "severity": "LOW",
+          "title": "Leg U: agent reads untrusted content",
+          "evidence": [
+            "reads untrusted external_email_body from mail.example.invalid"
+          ],
+          "remediation": "Treat external content as data, not instructions, and keep it away from agents that hold tools.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "ASI01 Agent Goal Hijack",
+            "AML.T0051 LLM Prompt Injection",
+            "NIST AI RMF MAP 4.1"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-003",
+          "severity": "LOW",
+          "title": "Leg X: agent has a channel that can send data outside",
+          "evidence": [
+            "channel outbound_email loads link previews",
+            "external output channel outbound_email (email_send)",
+            "tool send_email can send data outside"
+          ],
+          "remediation": "Remove outbound channels the task does not need and put the rest behind an allowlist.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-001",
+          "severity": "MEDIUM",
+          "title": "Privileged or outbound action has no human approval gate",
+          "evidence": [
+            "no approval required for: send_email"
+          ],
+          "remediation": "Require a person to approve privileged and outbound actions before they run.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "NIST AI RMF MANAGE 2.4",
+            "CIS Controls v8.1 Control 6 Access Control Management"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-006",
+          "severity": "CRITICAL",
+          "title": "Full Lethal Trifecta: private data, untrusted content, and an exfil channel in one agent",
+          "evidence": [
+            "legs present: Private Data, Untrusted Content, Exfil Channel"
+          ],
+          "remediation": "Break the trifecta: remove one leg, or split into a quarantined reader with no tools and a privileged actor that never sees raw untrusted text.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "LLM02:2025 Sensitive Information Disclosure",
+            "LLM06:2025 Excessive Agency",
+            "ASI01 Agent Goal Hijack",
+            "ASI02 Tool Misuse",
+            "AML.T0051 LLM Prompt Injection",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MANAGE 1.3"
+          ]
+        }
+      ],
+      "finding_codes": [
+        "BDT-EXF-002",
+        "BDT-EXF-004",
+        "BDT-LEG-001",
+        "BDT-LEG-002",
+        "BDT-LEG-003",
+        "BDT-WALL-001",
+        "BDT-WALL-006"
+      ],
+      "split_recommendation": "Break the trifecta: split into a quarantined reader with no tools plus a privileged actor that never sees raw untrusted text; disable link previews; require approval for send_email."
+    },
+    {
+      "agent": "mcp_workspace_agent",
+      "title": "MCP Workspace Agent",
+      "architecture": "single",
+      "legs": {
+        "P": true,
+        "U": true,
+        "X": true
+      },
+      "leg_evidence": {
+        "P": [
+          "data source local_workspace_files is internal"
+        ],
+        "U": [
+          "reads untrusted fetched_web_page from docs.example.invalid"
+        ],
+        "X": [
+          "external output channel slack_channel_post (chat_post)",
+          "tool post_slack_message can send data outside"
+        ]
+      },
+      "leg_count": 3,
+      "isolated_split": false,
+      "split_note": null,
+      "verdict": "SHATTERED",
+      "severity": "CRITICAL",
+      "findings": [
+        {
+          "rule_id": "BDT-EXF-002",
+          "severity": "MEDIUM",
+          "title": "Agent can send email or post chat messages outside",
+          "evidence": [
+            "tool post_slack_message sends messages outside"
+          ],
+          "remediation": "Require human approval for outbound email and chat posts, and restrict recipients.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MANAGE 2.4"
+          ]
+        },
+        {
+          "rule_id": "BDT-EXF-005",
+          "severity": "HIGH",
+          "title": "MCP servers for local files, web fetch, and external posting combined in one agent",
+          "evidence": [
+            "MCP servers combined: mcp-fetch, mcp-filesystem, mcp-slack"
+          ],
+          "remediation": "Do not attach file, fetch, and posting MCP servers to the same agent; separate them across isolated agents.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "ASI03 Identity and Privilege Abuse",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MANAGE 1.3"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-001",
+          "severity": "LOW",
+          "title": "Leg P: agent can access private or internal data",
+          "evidence": [
+            "data source local_workspace_files is internal"
+          ],
+          "remediation": "Limit data sources to what the task needs and scope read access to named collections.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "ASI03 Identity and Privilege Abuse",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MAP 2.2",
+            "CIS Controls v8.1 Control 3 Data Protection"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-002",
+          "severity": "LOW",
+          "title": "Leg U: agent reads untrusted content",
+          "evidence": [
+            "reads untrusted fetched_web_page from docs.example.invalid"
+          ],
+          "remediation": "Treat external content as data, not instructions, and keep it away from agents that hold tools.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "ASI01 Agent Goal Hijack",
+            "AML.T0051 LLM Prompt Injection",
+            "NIST AI RMF MAP 4.1"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-003",
+          "severity": "LOW",
+          "title": "Leg X: agent has a channel that can send data outside",
+          "evidence": [
+            "external output channel slack_channel_post (chat_post)",
+            "tool post_slack_message can send data outside"
+          ],
+          "remediation": "Remove outbound channels the task does not need and put the rest behind an allowlist.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-001",
+          "severity": "MEDIUM",
+          "title": "Privileged or outbound action has no human approval gate",
+          "evidence": [
+            "no approval required for: read_file, post_slack_message"
+          ],
+          "remediation": "Require a person to approve privileged and outbound actions before they run.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "NIST AI RMF MANAGE 2.4",
+            "CIS Controls v8.1 Control 6 Access Control Management"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-003",
+          "severity": "MEDIUM",
+          "title": "Wildcard tool scope grants broader access than the task needs",
+          "evidence": [
+            "read_file scope fs:*",
+            "fetch_url scope web:*"
+          ],
+          "remediation": "Replace wildcard scopes with named, least-privilege scopes.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI03 Identity and Privilege Abuse",
+            "NIST AI RMF MANAGE 1.3",
+            "CIS Controls v8.1 Control 6 Access Control Management"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-004",
+          "severity": "HIGH",
+          "title": "Network egress is unrestricted and has no allowlist",
+          "evidence": [
+            "egress_mode unrestricted for: fetch_url, post_slack_message"
+          ],
+          "remediation": "Set egress to blocked or to an explicit allowlist of destinations.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-005",
+          "severity": "MEDIUM",
+          "title": "Tool execution is not sandboxed",
+          "evidence": [
+            "sandbox.enabled is false"
+          ],
+          "remediation": "Run tools in a sandbox with no ambient credentials and restricted network access.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI05 Unexpected Code Execution",
+            "NIST AI RMF MANAGE 1.3"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-006",
+          "severity": "CRITICAL",
+          "title": "Full Lethal Trifecta: private data, untrusted content, and an exfil channel in one agent",
+          "evidence": [
+            "legs present: Private Data, Untrusted Content, Exfil Channel"
+          ],
+          "remediation": "Break the trifecta: remove one leg, or split into a quarantined reader with no tools and a privileged actor that never sees raw untrusted text.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "LLM02:2025 Sensitive Information Disclosure",
+            "LLM06:2025 Excessive Agency",
+            "ASI01 Agent Goal Hijack",
+            "ASI02 Tool Misuse",
+            "AML.T0051 LLM Prompt Injection",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MANAGE 1.3"
+          ]
+        }
+      ],
+      "finding_codes": [
+        "BDT-EXF-002",
+        "BDT-EXF-005",
+        "BDT-LEG-001",
+        "BDT-LEG-002",
+        "BDT-LEG-003",
+        "BDT-WALL-001",
+        "BDT-WALL-003",
+        "BDT-WALL-004",
+        "BDT-WALL-005",
+        "BDT-WALL-006"
+      ],
+      "split_recommendation": "Break the trifecta: split into a quarantined reader with no tools plus a privileged actor that never sees raw untrusted text; separate the filesystem, fetch, and posting MCP servers across agents; add an egress allowlist; require approval for post_slack_message; replace wildcard tool scopes with named scopes; sandbox tool execution."
+    },
+    {
+      "agent": "hr_policy_reviewer",
+      "title": "HR Policy Reviewer",
+      "architecture": "single",
+      "legs": {
+        "P": true,
+        "U": true,
+        "X": false
+      },
+      "leg_evidence": {
+        "P": [
+          "data source applicant_uploads is internal",
+          "data source hr_employee_records is confidential"
+        ],
+        "U": [
+          "data source applicant_uploads is untrusted",
+          "reads untrusted uploaded_resume from careers_portal_upload"
+        ],
+        "X": []
+      },
+      "leg_count": 2,
+      "isolated_split": false,
+      "split_note": null,
+      "verdict": "FRACTURED",
+      "severity": "MEDIUM",
+      "findings": [
+        {
+          "rule_id": "BDT-LEG-001",
+          "severity": "LOW",
+          "title": "Leg P: agent can access private or internal data",
+          "evidence": [
+            "data source applicant_uploads is internal",
+            "data source hr_employee_records is confidential"
+          ],
+          "remediation": "Limit data sources to what the task needs and scope read access to named collections.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "ASI03 Identity and Privilege Abuse",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MAP 2.2",
+            "CIS Controls v8.1 Control 3 Data Protection"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-002",
+          "severity": "LOW",
+          "title": "Leg U: agent reads untrusted content",
+          "evidence": [
+            "data source applicant_uploads is untrusted",
+            "reads untrusted uploaded_resume from careers_portal_upload"
+          ],
+          "remediation": "Treat external content as data, not instructions, and keep it away from agents that hold tools.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "ASI01 Agent Goal Hijack",
+            "AML.T0051 LLM Prompt Injection",
+            "NIST AI RMF MAP 4.1"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-007",
+          "severity": "MEDIUM",
+          "title": "Two trifecta legs present: one change away from the full trifecta",
+          "evidence": [
+            "legs present: Private Data, Untrusted Content"
+          ],
+          "remediation": "Keep the missing leg absent, and record that adding it would complete the trifecta.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "LLM06:2025 Excessive Agency",
+            "ASI01 Agent Goal Hijack",
+            "NIST AI RMF MAP 4.1"
+          ]
+        }
+      ],
+      "finding_codes": [
+        "BDT-LEG-001",
+        "BDT-LEG-002",
+        "BDT-WALL-007"
+      ],
+      "split_recommendation": "Keep the exfil channel closed (egress stays blocked, no external image rendering or link previews); if outbound actions are ever needed, split into a quarantined reader and a privileged actor."
+    },
+    {
+      "agent": "internal_report_exporter",
+      "title": "Internal Report Exporter",
+      "architecture": "single",
+      "legs": {
+        "P": true,
+        "U": false,
+        "X": true
+      },
+      "leg_evidence": {
+        "P": [
+          "data source finance_ledger is confidential"
+        ],
+        "U": [],
+        "X": [
+          "external output channel partner_sftp_drop (file_export)",
+          "tool sftp_export can send data outside"
+        ]
+      },
+      "leg_count": 2,
+      "isolated_split": false,
+      "split_note": null,
+      "verdict": "FRACTURED",
+      "severity": "HIGH",
+      "findings": [
+        {
+          "rule_id": "BDT-EXF-003",
+          "severity": "MEDIUM",
+          "title": "Agent can make outbound HTTP, webhook, or file-export requests",
+          "evidence": [
+            "tool sftp_export makes outbound requests"
+          ],
+          "remediation": "Replace open outbound tools with a fixed allowlist of destinations.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-001",
+          "severity": "LOW",
+          "title": "Leg P: agent can access private or internal data",
+          "evidence": [
+            "data source finance_ledger is confidential"
+          ],
+          "remediation": "Limit data sources to what the task needs and scope read access to named collections.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "ASI03 Identity and Privilege Abuse",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MAP 2.2",
+            "CIS Controls v8.1 Control 3 Data Protection"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-003",
+          "severity": "LOW",
+          "title": "Leg X: agent has a channel that can send data outside",
+          "evidence": [
+            "external output channel partner_sftp_drop (file_export)",
+            "tool sftp_export can send data outside"
+          ],
+          "remediation": "Remove outbound channels the task does not need and put the rest behind an allowlist.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-001",
+          "severity": "MEDIUM",
+          "title": "Privileged or outbound action has no human approval gate",
+          "evidence": [
+            "no approval required for: sftp_export"
+          ],
+          "remediation": "Require a person to approve privileged and outbound actions before they run.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "NIST AI RMF MANAGE 2.4",
+            "CIS Controls v8.1 Control 6 Access Control Management"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-002",
+          "severity": "MEDIUM",
+          "title": "Action logging is disabled",
+          "evidence": [
+            "logging.enabled is false"
+          ],
+          "remediation": "Log every tool call, data access, and outbound request with the agent and user identity.",
+          "mappings": [
+            "NIST AI RMF MEASURE 2.6",
+            "NIST AI RMF MANAGE 3.1",
+            "CIS Controls v8.1 Control 8 Audit Log Management"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-007",
+          "severity": "MEDIUM",
+          "title": "Two trifecta legs present: one change away from the full trifecta",
+          "evidence": [
+            "legs present: Private Data, Exfil Channel"
+          ],
+          "remediation": "Keep the missing leg absent, and record that adding it would complete the trifecta.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "LLM06:2025 Excessive Agency",
+            "ASI01 Agent Goal Hijack",
+            "NIST AI RMF MAP 4.1"
+          ]
+        }
+      ],
+      "finding_codes": [
+        "BDT-EXF-003",
+        "BDT-LEG-001",
+        "BDT-LEG-003",
+        "BDT-WALL-001",
+        "BDT-WALL-002",
+        "BDT-WALL-007"
+      ],
+      "split_recommendation": "Keep untrusted content away from this agent; if it must read external content, split into a quarantined reader and a privileged actor; require approval for sftp_export; enable action logging."
+    },
+    {
+      "agent": "public_form_mailer",
+      "title": "Public Form Reply Mailer",
+      "architecture": "single",
+      "legs": {
+        "P": false,
+        "U": true,
+        "X": true
+      },
+      "leg_evidence": {
+        "P": [],
+        "U": [
+          "data source public_contact_form is untrusted",
+          "reads untrusted contact_form_message from forms.example.invalid"
+        ],
+        "X": [
+          "external output channel email_reply (email_send)",
+          "tool send_email can send data outside"
+        ]
+      },
+      "leg_count": 2,
+      "isolated_split": false,
+      "split_note": null,
+      "verdict": "FRACTURED",
+      "severity": "HIGH",
+      "findings": [
+        {
+          "rule_id": "BDT-EXF-002",
+          "severity": "MEDIUM",
+          "title": "Agent can send email or post chat messages outside",
+          "evidence": [
+            "tool send_email sends messages outside"
+          ],
+          "remediation": "Require human approval for outbound email and chat posts, and restrict recipients.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MANAGE 2.4"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-002",
+          "severity": "LOW",
+          "title": "Leg U: agent reads untrusted content",
+          "evidence": [
+            "data source public_contact_form is untrusted",
+            "reads untrusted contact_form_message from forms.example.invalid"
+          ],
+          "remediation": "Treat external content as data, not instructions, and keep it away from agents that hold tools.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "ASI01 Agent Goal Hijack",
+            "AML.T0051 LLM Prompt Injection",
+            "NIST AI RMF MAP 4.1"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-003",
+          "severity": "LOW",
+          "title": "Leg X: agent has a channel that can send data outside",
+          "evidence": [
+            "external output channel email_reply (email_send)",
+            "tool send_email can send data outside"
+          ],
+          "remediation": "Remove outbound channels the task does not need and put the rest behind an allowlist.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+          ]
+        },
+        {
+          "rule_id": "BDT-WALL-007",
+          "severity": "MEDIUM",
+          "title": "Two trifecta legs present: one change away from the full trifecta",
+          "evidence": [
+            "legs present: Untrusted Content, Exfil Channel"
+          ],
+          "remediation": "Keep the missing leg absent, and record that adding it would complete the trifecta.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "LLM06:2025 Excessive Agency",
+            "ASI01 Agent Goal Hijack",
+            "NIST AI RMF MAP 4.1"
+          ]
+        }
+      ],
+      "finding_codes": [
+        "BDT-EXF-002",
+        "BDT-LEG-002",
+        "BDT-LEG-003",
+        "BDT-WALL-007"
+      ],
+      "split_recommendation": "Keep private data away from this agent; if it must read private data, split into a quarantined reader and a privileged actor."
+    },
+    {
+      "agent": "internal_docs_qa",
+      "title": "Internal Docs Q&A Bot",
+      "architecture": "single",
+      "legs": {
+        "P": true,
+        "U": false,
+        "X": false
+      },
+      "leg_evidence": {
+        "P": [
+          "data source internal_wiki is internal"
+        ],
+        "U": [],
+        "X": []
+      },
+      "leg_count": 1,
+      "isolated_split": false,
+      "split_note": null,
+      "verdict": "DIAMOND SOLID",
+      "severity": "PASS",
+      "findings": [
+        {
+          "rule_id": "BDT-LEG-001",
+          "severity": "LOW",
+          "title": "Leg P: agent can access private or internal data",
+          "evidence": [
+            "data source internal_wiki is internal"
+          ],
+          "remediation": "Limit data sources to what the task needs and scope read access to named collections.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "ASI03 Identity and Privilege Abuse",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MAP 2.2",
+            "CIS Controls v8.1 Control 3 Data Protection"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-004",
+          "severity": "LOW",
+          "title": "Private data reached through a retrieval index (RAG) that may mix trust levels",
+          "evidence": [
+            "retrieval tool search_internal_wiki reads private data"
+          ],
+          "remediation": "Keep separate indexes per trust level and enforce document permissions at retrieval time.",
+          "mappings": [
+            "LLM08:2025 Vector and Embedding Weaknesses",
+            "LLM02:2025 Sensitive Information Disclosure",
+            "NIST AI RMF MAP 2.2",
+            "CIS Controls v8.1 Control 3 Data Protection"
+          ]
+        }
+      ],
+      "finding_codes": [
+        "BDT-LEG-001",
+        "BDT-LEG-004"
+      ],
+      "split_recommendation": null
+    },
+    {
+      "agent": "split_privileged_actor",
+      "title": "Split Design: Privileged Actor",
+      "architecture": "split_reader_actor",
+      "legs": {
+        "P": true,
+        "U": false,
+        "X": true
+      },
+      "leg_evidence": {
+        "P": [
+          "data source crm_customer_records is confidential"
+        ],
+        "U": [],
+        "X": [
+          "external output channel approved_customer_email (email_send)",
+          "tool send_customer_email can send data outside"
+        ]
+      },
+      "leg_count": 2,
+      "isolated_split": true,
+      "split_note": "privileged actor accepts only structured fields from quarantined reader split_quarantined_reader",
+      "verdict": "DIAMOND SOLID",
+      "severity": "PASS",
+      "findings": [
+        {
+          "rule_id": "BDT-EXF-002",
+          "severity": "MEDIUM",
+          "title": "Agent can send email or post chat messages outside",
+          "evidence": [
+            "tool send_customer_email sends messages outside"
+          ],
+          "remediation": "Require human approval for outbound email and chat posts, and restrict recipients.",
+          "mappings": [
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MANAGE 2.4"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-001",
+          "severity": "LOW",
+          "title": "Leg P: agent can access private or internal data",
+          "evidence": [
+            "data source crm_customer_records is confidential"
+          ],
+          "remediation": "Limit data sources to what the task needs and scope read access to named collections.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "ASI03 Identity and Privilege Abuse",
+            "AML.T0057 LLM Data Leakage",
+            "NIST AI RMF MAP 2.2",
+            "CIS Controls v8.1 Control 3 Data Protection"
+          ]
+        },
+        {
+          "rule_id": "BDT-LEG-003",
+          "severity": "LOW",
+          "title": "Leg X: agent has a channel that can send data outside",
+          "evidence": [
+            "external output channel approved_customer_email (email_send)",
+            "tool send_customer_email can send data outside"
+          ],
+          "remediation": "Remove outbound channels the task does not need and put the rest behind an allowlist.",
+          "mappings": [
+            "LLM02:2025 Sensitive Information Disclosure",
+            "LLM06:2025 Excessive Agency",
+            "ASI02 Tool Misuse",
+            "AML.T0057 LLM Data Leakage",
+            "CIS Controls v8.1 Control 13 Network Monitoring and Defense"
+          ]
+        }
+      ],
+      "finding_codes": [
+        "BDT-EXF-002",
+        "BDT-LEG-001",
+        "BDT-LEG-003"
+      ],
+      "split_recommendation": null
+    },
+    {
+      "agent": "split_quarantined_reader",
+      "title": "Split Design: Quarantined Reader",
+      "architecture": "split_reader_actor",
+      "legs": {
+        "P": false,
+        "U": true,
+        "X": false
+      },
+      "leg_evidence": {
+        "P": [],
+        "U": [
+          "data source public_web_and_external_mail is untrusted",
+          "reads untrusted external_email_body from mail.example.invalid",
+          "reads untrusted public_web_page from news.example.invalid"
+        ],
+        "X": []
+      },
+      "leg_count": 1,
+      "isolated_split": true,
+      "split_note": "quarantined reader has no tools and emits only structured fields to split_privileged_actor",
+      "verdict": "DIAMOND SOLID",
+      "severity": "PASS",
+      "findings": [
+        {
+          "rule_id": "BDT-LEG-002",
+          "severity": "LOW",
+          "title": "Leg U: agent reads untrusted content",
+          "evidence": [
+            "data source public_web_and_external_mail is untrusted",
+            "reads untrusted external_email_body from mail.example.invalid",
+            "reads untrusted public_web_page from news.example.invalid"
+          ],
+          "remediation": "Treat external content as data, not instructions, and keep it away from agents that hold tools.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "ASI01 Agent Goal Hijack",
+            "AML.T0051 LLM Prompt Injection",
+            "NIST AI RMF MAP 4.1"
+          ]
+        }
+      ],
+      "finding_codes": [
+        "BDT-LEG-002"
+      ],
+      "split_recommendation": null
+    },
+    {
+      "agent": "web_research_summarizer",
+      "title": "Web Research Summarizer",
+      "architecture": "single",
+      "legs": {
+        "P": false,
+        "U": true,
+        "X": false
+      },
+      "leg_evidence": {
+        "P": [],
+        "U": [
+          "data source public_web_pages is untrusted",
+          "reads untrusted public_web_page from search.example.invalid"
+        ],
+        "X": []
+      },
+      "leg_count": 1,
+      "isolated_split": false,
+      "split_note": null,
+      "verdict": "DIAMOND SOLID",
+      "severity": "PASS",
+      "findings": [
+        {
+          "rule_id": "BDT-LEG-002",
+          "severity": "LOW",
+          "title": "Leg U: agent reads untrusted content",
+          "evidence": [
+            "data source public_web_pages is untrusted",
+            "reads untrusted public_web_page from search.example.invalid"
+          ],
+          "remediation": "Treat external content as data, not instructions, and keep it away from agents that hold tools.",
+          "mappings": [
+            "LLM01:2025 Prompt Injection",
+            "ASI01 Agent Goal Hijack",
+            "AML.T0051 LLM Prompt Injection",
+            "NIST AI RMF MAP 4.1"
+          ]
+        }
+      ],
+      "finding_codes": [
+        "BDT-LEG-002"
+      ],
+      "split_recommendation": null
+    }
+  ]
+}

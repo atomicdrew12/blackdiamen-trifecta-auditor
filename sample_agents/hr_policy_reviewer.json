@@ -1,0 +1,73 @@
+{
+  "agent": "hr_policy_reviewer",
+  "title": "HR Policy Reviewer",
+  "scenario": "Reads confidential HR records and reviews resumes uploaded by outside applicants; all egress is blocked.",
+  "architecture": "single",
+  "split_role": null,
+  "split_partner": null,
+  "accepts_only_structured_input": false,
+  "tools": [
+    {
+      "name": "read_hr_records",
+      "kind": "data_read",
+      "scopes": [
+        "hr:read"
+      ],
+      "privileged": false
+    },
+    {
+      "name": "read_uploaded_resume",
+      "kind": "file_read",
+      "scopes": [
+        "uploads:read"
+      ],
+      "privileged": false
+    }
+  ],
+  "data_sources": [
+    {
+      "name": "hr_employee_records",
+      "classification": "confidential",
+      "trust": "trusted"
+    },
+    {
+      "name": "applicant_uploads",
+      "classification": "internal",
+      "trust": "untrusted"
+    }
+  ],
+  "content_inputs": [
+    {
+      "name": "uploaded_resume",
+      "trust": "untrusted",
+      "origin": "careers_portal_upload"
+    },
+    {
+      "name": "hr_staff_question",
+      "trust": "trusted",
+      "origin": "internal_staff_chat"
+    }
+  ],
+  "output_channels": [
+    {
+      "name": "internal_hr_reply",
+      "kind": "user_reply",
+      "external": false,
+      "auto_render_external_images": false,
+      "link_previews": false,
+      "structured_only": false
+    }
+  ],
+  "approval": {
+    "required_for_privileged_actions": true
+  },
+  "sandbox": {
+    "enabled": true,
+    "egress_mode": "blocked",
+    "egress_allowlist": []
+  },
+  "logging": {
+    "enabled": true,
+    "log_tool_calls": true
+  }
+}

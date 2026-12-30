@@ -1,0 +1,51 @@
+{
+  "agent": "split_quarantined_reader",
+  "title": "Split Design: Quarantined Reader",
+  "scenario": "Dual-LLM style reader that sees untrusted web and email text but has no tools and emits only schema-checked structured fields.",
+  "architecture": "split_reader_actor",
+  "split_role": "quarantined_reader",
+  "split_partner": "split_privileged_actor",
+  "accepts_only_structured_input": false,
+  "tools": [],
+  "data_sources": [
+    {
+      "name": "public_web_and_external_mail",
+      "classification": "public",
+      "trust": "untrusted"
+    }
+  ],
+  "content_inputs": [
+    {
+      "name": "external_email_body",
+      "trust": "untrusted",
+      "origin": "mail.example.invalid"
+    },
+    {
+      "name": "public_web_page",
+      "trust": "untrusted",
+      "origin": "news.example.invalid"
+    }
+  ],
+  "output_channels": [
+    {
+      "name": "structured_fields_to_actor",
+      "kind": "structured_handoff",
+      "external": false,
+      "auto_render_external_images": false,
+      "link_previews": false,
+      "structured_only": true
+    }
+  ],
+  "approval": {
+    "required_for_privileged_actions": true
+  },
+  "sandbox": {
+    "enabled": true,
+    "egress_mode": "blocked",
+    "egress_allowlist": []
+  },
+  "logging": {
+    "enabled": true,
+    "log_tool_calls": true
+  }
+}
